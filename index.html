@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>bmi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>bmi</h1>
+      <p class="sub">body mass index</p>
+    </header>
+
+    <section class="card">
+      <div class="grid">
+        <label class="field">
+          <span>height</span>
+          <div class="row">
+            <input id="height" type="number" step="any" inputmode="decimal" placeholder="175" />
+            <span class="suffix">cm</span>
+          </div>
+        </label>
+
+        <label class="field">
+          <span>weight</span>
+          <div class="row">
+            <input id="weight" type="number" step="any" inputmode="decimal" placeholder="70" />
+            <span class="suffix">kg</span>
+          </div>
+        </label>
+      </div>
+
+      <button id="calcBtn" class="primary" type="button">calculate</button>
+    </section>
+
+    <section id="results" class="card hidden">
+      <div class="rowResult">
+        <div class="metric">
+          <span class="label">bmi</span>
+          <span id="bmiVal" class="value">--</span>
+        </div>
+        <div class="metric">
+          <span class="label">category</span>
+          <span id="bmiCat" class="value small">--</span>
+        </div>
+      </div>
+
+      <div class="bar">
+        <div class="seg under"></div>
+        <div class="seg healthy"></div>
+        <div class="seg over"></div>
+        <div class="seg obese"></div>
+        <div id="marker" class="marker"></div>
+      </div>
+      <div class="barLabels">
+        <span>under 18.5</span>
+        <span>18.5</span>
+        <span>25</span>
+        <span>30</span>
+        <span>40+</span>
+      </div>
+    </section>
+
+    <p class="disclaimer">
+      this is a quick estimate, not medical advice.
+    </p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
