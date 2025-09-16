@@ -10,16 +10,27 @@
   <main class="wrap">
     <header>
       <h1>bmi</h1>
-      <p class="sub">body mass index</p>
+      <p class="sub">body mass index with a body fat estimate</p>
     </header>
 
     <section class="card">
+      <div class="units">
+        <button id="metricBtn" class="unit active" type="button">metric</button>
+        <button id="imperialBtn" class="unit" type="button">imperial</button>
+      </div>
+
       <div class="grid">
         <label class="field">
           <span>height</span>
           <div class="row">
             <input id="height" type="number" step="any" inputmode="decimal" placeholder="175" />
-            <span class="suffix">cm</span>
+            <span id="heightUnit" class="suffix">cm</span>
+          </div>
+          <div id="heightImperial" class="row hidden">
+            <input id="heightFt" type="number" step="1" inputmode="numeric" placeholder="5" />
+            <span class="suffix">ft</span>
+            <input id="heightIn" type="number" step="any" inputmode="decimal" placeholder="9" />
+            <span class="suffix">in</span>
           </div>
         </label>
 
@@ -27,7 +38,23 @@
           <span>weight</span>
           <div class="row">
             <input id="weight" type="number" step="any" inputmode="decimal" placeholder="70" />
-            <span class="suffix">kg</span>
+            <span id="weightUnit" class="suffix">kg</span>
+          </div>
+        </label>
+
+        <label class="field">
+          <span>age</span>
+          <div class="row">
+            <input id="age" type="number" step="1" inputmode="numeric" placeholder="30" />
+            <span class="suffix">years</span>
+          </div>
+        </label>
+
+        <label class="field">
+          <span>sex</span>
+          <div class="row sex">
+            <button id="sexMale" type="button" class="seg active">male</button>
+            <button id="sexFemale" type="button" class="seg">female</button>
           </div>
         </label>
       </div>
@@ -45,6 +72,10 @@
           <span class="label">category</span>
           <span id="bmiCat" class="value small">--</span>
         </div>
+        <div class="metric">
+          <span class="label">body fat est.</span>
+          <span id="bfVal" class="value">--</span>
+        </div>
       </div>
 
       <div class="bar">
@@ -61,6 +92,10 @@
         <span>30</span>
         <span>40+</span>
       </div>
+
+      <p class="ideal">
+        ideal weight for your height: <strong id="idealRange">--</strong>
+      </p>
     </section>
 
     <p class="disclaimer">

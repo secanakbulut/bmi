@@ -35,6 +35,32 @@ header h1 {
   margin-bottom: 16px;
 }
 
+.units {
+  display: flex;
+  gap: 4px;
+  background: #f0f0ee;
+  border-radius: 8px;
+  padding: 4px;
+  width: fit-content;
+  margin-bottom: 16px;
+}
+
+.unit {
+  border: none;
+  background: transparent;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #555;
+}
+
+.unit.active {
+  background: #fff;
+  color: #1c1c1c;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -75,9 +101,32 @@ header h1 {
 .suffix {
   font-size: 13px;
   color: #888;
+  white-space: nowrap;
 }
 
 .hidden { display: none !important; }
+
+.row.sex {
+  padding: 4px;
+  gap: 4px;
+}
+
+.seg {
+  border: none;
+  background: transparent;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #555;
+  flex: 1;
+}
+
+.seg.active {
+  background: #fff;
+  color: #1c1c1c;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
 
 .primary {
   width: 100%;
@@ -94,10 +143,12 @@ header h1 {
   display: flex;
   gap: 16px;
   margin-bottom: 18px;
+  flex-wrap: wrap;
 }
 
 .metric {
   flex: 1;
+  min-width: 120px;
 }
 
 .metric .label {
@@ -144,6 +195,13 @@ header h1 {
   justify-content: space-between;
   font-size: 11px;
   color: #888;
+  margin-bottom: 14px;
+}
+
+.ideal {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #444;
 }
 
 .disclaimer {
