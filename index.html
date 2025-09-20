@@ -94,12 +94,26 @@
       </div>
 
       <p class="ideal">
-        ideal weight for your height: <strong id="idealRange">--</strong>
+        ideal weight for your height (bmi 18.5 to 24.9): <strong id="idealRange">--</strong>
       </p>
     </section>
 
+    <section class="explainer">
+      <h2>how the numbers come out</h2>
+      <p>bmi is just weight in kilograms divided by height in meters squared.</p>
+      <pre>BMI = kg / m^2</pre>
+      <p>body fat estimate uses the deurenberg formula. it's a rough estimate, not a body comp scan.</p>
+      <pre>BF% = 1.20 * BMI + 0.23 * age - 10.8 * sex - 5.4
+sex = 1 for male, 0 for female</pre>
+      <p>ideal weight range comes from the same bmi formula, solved for weight at the 18.5 to 24.9 healthy band.</p>
+      <pre>min = 18.5 * h^2
+max = 24.9 * h^2</pre>
+    </section>
+
     <p class="disclaimer">
-      this is a quick estimate, not medical advice.
+      this is a quick estimate, not medical advice. bmi ignores muscle mass, frame, and a lot
+      of other things. the deurenberg body fat number is a population estimate and can be off
+      by several points. talk to a doctor for anything that matters.
     </p>
   </main>
 

@@ -1,6 +1,10 @@
-// bmi, metric or imperial. body fat from deurenberg.
+// bmi calculator. metric or imperial. body fat from deurenberg.
 
-const state = { unit: 'metric', sex: 'male' };
+const state = {
+  unit: 'metric', // 'metric' | 'imperial'
+  sex: 'male',    // 'male' | 'female'
+};
+
 const $ = (id) => document.getElementById(id);
 
 const els = {
@@ -34,6 +38,7 @@ function setUnit(unit) {
   els.weightUnit.textContent = metric ? 'kg' : 'lb';
   els.height.parentElement.classList.toggle('hidden', !metric);
   els.heightImperial.classList.toggle('hidden', metric);
+  els.height.placeholder = metric ? '175' : '';
   els.weight.placeholder = metric ? '70' : '155';
 }
 
@@ -74,10 +79,11 @@ function categorize(bmi) {
   return 'obese';
 }
 
+// position on a bar that visually goes 10 to 40
 function markerPercent(bmi) {
   const min = 10, max = 40;
-  const c = Math.max(min, Math.min(max, bmi));
-  return ((c - min) / (max - min)) * 100;
+  const clamped = Math.max(min, Math.min(max, bmi));
+  return ((clamped - min) / (max - min)) * 100;
 }
 
 function fmtKg(kg) {
@@ -96,6 +102,7 @@ function calc() {
     els.bmiCat.textContent = 'fill all fields';
     els.bfVal.textContent = '--';
     els.idealRange.textContent = '--';
+    els.marker.style.left = '0%';
     return;
   }
 
@@ -115,6 +122,8 @@ function calc() {
 }
 
 els.calcBtn.addEventListener('click', calc);
+
+// allow enter to submit
 [els.height, els.heightFt, els.heightIn, els.weight, els.age].forEach((inp) => {
   if (inp) inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') calc(); });
 });
