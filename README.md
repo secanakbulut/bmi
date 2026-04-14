@@ -1,5 +1,7 @@
 # bmi
 
+![](docs/screenshot.png)
+
 small bmi calculator. metric and imperial, with a body fat estimate from the deurenberg formula.
 built one quiet sunday afternoon when i was bored of looking up the formula every time.
 
